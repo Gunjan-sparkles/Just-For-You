@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ajay, Be My Valentine? 💕</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe6f0;
+            font-family: "Comic Sans MS", cursive;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 80px;
+            font-size: 36px;
+            color: #ff4d88;
+        }
+
+        .teddy {
+            font-size: 60px;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 15px;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ff66a3;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            background-color: #ff3385;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #999;
+            color: white;
+            position: absolute;
+        }
+
+        #message {
+            font-size: 22px;
+            color: #ff3385;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        #countdown {
+            font-size: 28px;
+            color: #ff3385;
+            margin-top: 50px;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 4s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="teddy">🧸💕</div>
+
+    <h1>Ajay 💖<br>Will You Be My Valentine? 🌸</h1>
+
+    <!-- Countdown -->
+    <div id="countdown"></div>
+
+    <!-- Buttons and Message -->
+    <div id="valentineContent" style="display:none;">
+        <button id="yesBtn" class="btn" onclick="sayYes()">Yes 💘</button>
+        <button id="noBtn" class="btn" onmouseover="moveButton()">No 🙈</button>
+
+        <div id="message">
+            Yaaay Ajayyy!!! 🥰💗<br><br>
+            You are my favorite person, my happiness, my forever 💕<br>
+            I’m so lucky to call you mine 🧸💖<br><br>
+            Forever yours,<br>
+            <b>Gunjan ❤️</b>
+        </div>
+    </div>
+
+    <script>
+        // Target Valentine’s Day morning: Feb 14, 2026 08:00:00
+        const valentineTime = new Date("February 14, 2026 08:00:00").getTime();
+
+        const countdownEl = document.getElementById("countdown");
+        const contentEl = document.getElementById("valentineContent");
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = valentineTime - now;
+
+            if(distance <= 0){
+                // Show Valentine content
+                countdownEl.style.display = "none";
+                contentEl.style.display = "block";
+                clearInterval(interval); // stop countdown
+            } else {
+                const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+                const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+                const seconds = Math.floor((distance % (1000*60)) / 1000);
+                countdownEl.innerHTML = `💌 Countdown to your Valentine surprise: ${hours}h ${minutes}m ${seconds}s 💌`;
+            }
+        }
+
+        const interval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Button functions
+        function sayYes() {
+            document.getElementById("message").style.display = "block";
+            createHeartBurst();
+        }
+
+        function moveButton() {
+            var button = document.getElementById("noBtn");
+            var x = Math.random() * (window.innerWidth - 100);
+            var y = Math.random() * (window.innerHeight - 50);
+            button.style.left = x + "px";
+            button.style.top = y + "px";
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+
+        function createHeartBurst() {
+            for(let i=0; i<20; i++) createHeart();
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
